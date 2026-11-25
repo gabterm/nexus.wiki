@@ -1,4 +1,3 @@
-# Usando o NEXUS
 
 <p align="center"><img src="https://raw.githubusercontent.com/gabterm/nexus/main/docs/screenshots/nexus-tron.png" width="100%" alt="NEXUS no tema Tron"></p>
 

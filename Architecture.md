@@ -1,4 +1,3 @@
-# Architecture
 
 NEXUS is an Electron app with three kinds of processes:
 

@@ -1,4 +1,3 @@
-# Solução de problemas
 
 ### `The SUID sandbox helper binary was found, but is not configured correctly`
 

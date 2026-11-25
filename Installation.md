@@ -1,4 +1,3 @@
-# Installation
 
 ## Download (recommended)
 
