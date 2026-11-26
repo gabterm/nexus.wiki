@@ -47,6 +47,7 @@ file to paste its quoted name into the prompt. Hidden files are not listed, and 
 |---|---|
 | **Som** | Turns UI sounds on or off (remembered) |
 | **Web** | Shows or hides the mini browser |
+| **Música** | Shows or hides the YouTube Music window |
 | **Tema** | Cycles Tron → Cyberpunk → Âmbar (remembered) |
 
 ## Mini browser
@@ -55,6 +56,21 @@ Opens as a floating window you can drag by its bar and resize from the corner. T
 It only opens http/https pages, runs sandboxed without access to the app, keeps cookies only in memory, and denies
 permissions (camera, microphone, location, notifications) and downloads. **Web** hides it and keeps the page; **✕**
 closes the page.
+
+## Music
+
+**Música** opens the official YouTube Music site in its own floating window. Sign in as usual; the login is kept in
+a separate session that only this window uses (the mini browser never sees it). The window only navigates to YouTube
+and Google sign-in; other links don't open.
+
+- **–** hides the window and the music keeps playing.
+- **⏻** turns the player off (stops the music, keeps the login).
+- **Sair da conta** erases the music session (login, cookies and site data).
+
+While something plays, a mini player appears in the files panel with cover, track, artist and progress, plus
+previous, play/pause, next and a button that brings the window back. It reads what the site publishes about the
+current track and presses the site's own buttons, so a redesign of YouTube Music can break next/previous until
+NEXUS is updated.
 
 ## Keyboard
 

@@ -46,6 +46,7 @@ aspas é colado no prompt. Arquivos ocultos não aparecem, e pastas muito grande
 |---|---|
 | **Som** | Liga ou desliga os sons (fica salvo) |
 | **Web** | Mostra ou esconde o mini navegador |
+| **Música** | Mostra ou esconde a janela do YouTube Music |
 | **Tema** | Alterna Tron → Cyberpunk → Âmbar (fica salvo) |
 
 ## Mini navegador
@@ -53,6 +54,21 @@ aspas é colado no prompt. Arquivos ocultos não aparecem, e pastas muito grande
 Abre como janela flutuante: arraste pela barra e redimensione pelo canto. Digite um endereço ou uma busca (DuckDuckGo).
 Só abre http/https, roda em sandbox sem acesso ao app, guarda cookies só na memória e nega permissões (câmera,
 microfone, localização, notificações) e downloads. **Web** esconde e mantém a página; **✕** fecha a página.
+
+## Música
+
+**Música** abre o site oficial do YouTube Music numa janela flutuante própria. Entre na sua conta normalmente; o login
+fica numa sessão separada, usada só por essa janela (o mini navegador não enxerga). A janela só navega no YouTube e no
+login do Google; outros links não abrem.
+
+- **–** esconde a janela e a música continua.
+- **⏻** desliga o player (para a música e mantém o login).
+- **Sair da conta** apaga a sessão da música (login, cookies e dados do site).
+
+Enquanto algo toca, um mini player aparece no painel de arquivos com capa, faixa, artista e progresso, além de
+anterior, tocar/pausar, próxima e um botão que traz a janela de volta. Ele lê o que o site publica sobre a faixa atual
+e aperta os botões do próprio site; se o YouTube Music mudar o layout, anterior/próxima podem parar até o NEXUS ser
+atualizado.
 
 ## Teclado
 

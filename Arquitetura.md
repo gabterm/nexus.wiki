@@ -6,6 +6,7 @@ O NEXUS é um app Electron com três tipos de processo:
 | Principal (Node.js) | `src/main.js` | Janela, shell via `node-pty`, métricas via `systeminformation`, modos de captura |
 | Interface (em sandbox) | `src/renderer/*` | Painéis, terminal (xterm.js), teclado, sons, animações |
 | View do mini navegador | `src/web.js` | `WebContentsView` isolada para as páginas web |
+| View da música | `src/music.js` | YouTube Music numa `WebContentsView` isolada, com sessão salva própria |
 
 A interface roda com `sandbox` e `contextIsolation`, sem `nodeIntegration`, sob uma CSP rígida. Ela só fala com o
 processo principal pela ponte de `src/preload.js` (`window.nexus`).
@@ -22,6 +23,9 @@ processo principal pela ponte de `src/preload.js` (`window.nexus`).
 | `fs:list` | principal → interface | Arquivos da pasta atual do shell |
 | `web:open`, `web:bounds`, `web:nav`, `web:close` | interface → principal | Controle do mini navegador |
 | `web:state` | principal → interface | URL, título, carregando, voltar/avançar |
+| `music:open`, `music:bounds`, `music:front`, `music:control`, `music:nav`, `music:quit` | interface → principal | Janela de música e botões do player |
+| `music:forget` | interface → principal (invoke) | Sair da conta: apaga a sessão da música |
+| `music:state` | principal → interface, a cada 1 s | Faixa, artista, álbum, capa, tocando, posição |
 
 Todo canal valida o que recebe no processo principal.
 
@@ -60,6 +64,7 @@ perfil temporário, para nada pessoal ir parar numa imagem.
 src/
 ├── main.js          janela, shell, métricas, modos de captura
 ├── web.js           view do mini navegador
+├── music.js         view do YouTube Music
 ├── preload.js       ponte IPC (window.nexus)
 └── renderer/
     ├── index.html   layout
@@ -69,7 +74,9 @@ src/
     ├── globe.js     globo wireframe
     ├── keyboard.js  teclado ABNT2 na tela
     ├── sound.js     sons sintetizados
-    └── web.js       moldura do mini navegador
+    ├── floatwin.js  moldura das janelas flutuantes
+    ├── web.js       janela do mini navegador
+    └── music.js     janela de música e mini player
 scripts/
 ├── screenshots.sh   capturas do README (+ details.py para os recortes)
 ├── demo.sh          demo animada e abertura

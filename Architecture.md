@@ -6,6 +6,7 @@ NEXUS is an Electron app with three kinds of processes:
 | Main (Node.js) | `src/main.js` | Window, shell via `node-pty`, metrics via `systeminformation`, capture modes |
 | Interface (sandboxed) | `src/renderer/*` | Panels, terminal (xterm.js), keyboard, sounds, animations |
 | Mini browser view | `src/web.js` | Isolated `WebContentsView` for web pages |
+| Music view | `src/music.js` | YouTube Music in an isolated `WebContentsView` with its own saved session |
 
 The interface runs with `sandbox` and `contextIsolation`, without `nodeIntegration`, under a strict CSP. It only
 talks to the main process through the bridge in `src/preload.js` (`window.nexus`).
@@ -22,6 +23,9 @@ talks to the main process through the bridge in `src/preload.js` (`window.nexus`
 | `fs:list` | main → interface | Files of the shell's current folder |
 | `web:open`, `web:bounds`, `web:nav`, `web:close` | interface → main | Mini browser control |
 | `web:state` | main → interface | URL, title, loading, back/forward |
+| `music:open`, `music:bounds`, `music:front`, `music:control`, `music:nav`, `music:quit` | interface → main | Music window and player buttons |
+| `music:forget` | interface → main (invoke) | Sign out: clears the music session |
+| `music:state` | main → interface, every 1 s | Track, artist, album, cover, playing, position |
 
 Every channel validates what it receives in the main process.
 
@@ -61,6 +65,7 @@ temporary profile, so nothing personal ends up in an image.
 src/
 ├── main.js          window, shell, metrics, capture modes
 ├── web.js           mini browser view
+├── music.js         YouTube Music view
 ├── preload.js       IPC bridge (window.nexus)
 └── renderer/
     ├── index.html   layout
@@ -70,7 +75,9 @@ src/
     ├── globe.js     wireframe globe
     ├── keyboard.js  on-screen ABNT2 keyboard
     ├── sound.js     synthesized UI sounds
-    └── web.js       mini browser window frame
+    ├── floatwin.js  floating window frame
+    ├── web.js       mini browser window
+    └── music.js     music window and mini player
 scripts/
 ├── screenshots.sh   README screenshots (+ details.py for close-ups)
 ├── demo.sh          animated demo and opening
